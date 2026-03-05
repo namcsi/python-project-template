@@ -13,6 +13,7 @@ jobs:
   deploy:
     name: deploy
     needs: test
+    if: ${{ endsWith(github.event.base_ref, 'master') }}
     permissions:
       id-token: write
     environment: release
